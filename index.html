@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Daily EHS Compliance Checklist</title>
+<meta name="theme-color" content="#171B20">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="EHS Checklist">
+<link rel="manifest" href='data:application/manifest+json,{"name":"Daily EHS Checklist","short_name":"EHS Checklist","display":"standalone","background_color":"%23F7F6F2","theme_color":"%23171B20","start_url":"."}'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#171B20;
+  --paper:#F7F6F2;
+  --card:#FFFFFF;
+  --amber:#F5B301;
+  --amber-dk:#C99200;
+  --pass:#1F7A4D;
+  --pass-bg:#E3F2EA;
+  --fail:#C0392B;
+  --fail-bg:#FBE9E6;
+  --na:#5B6470;
+  --na-bg:#EBEDF0;
+  --line:#E3E1DA;
+  --slate:#6B7280;
+  --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{
+  font-family:'Inter',system-ui,-apple-system,sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.45;
+}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,textarea,select{font-family:inherit;font-size:15px}
+
+/* ---------- hazard stripe ---------- */
+.stripe{
+  height:8px;
+  background:repeating-linear-gradient(-45deg,var(--amber) 0 14px,var(--ink) 14px 28px);
+}
+
+/* ---------- header ---------- */
+header{
+  background:var(--ink);
+  color:#fff;
+  padding:14px 16px 12px;
+  position:sticky;top:0;z-index:50;
+}
+.hd-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.hd-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:22px;letter-spacing:.04em;text-transform:uppercase;
+  line-height:1.05;
+}
+.hd-title span{color:var(--amber)}
+.hd-sub{font-size:11.5px;color:#B7BCC4;margin-top:2px}
+.hd-btn{
+  background:var(--amber);color:var(--ink);
+  font-weight:600;font-size:13px;
+  padding:9px 14px;border-radius:8px;
+  white-space:nowrap;
+}
+.hd-btn.ghost{background:transparent;color:#fff;border:1.5px solid #3A4048}
+
+/* progress */
+.progress-wrap{margin-top:12px;display:none}
+.progress-wrap.show{display:block}
+.progress-meta{display:flex;justify-content:space-between;font-size:11.5px;color:#B7BCC4;margin-bottom:5px}
+.progress-meta b{color:#fff;font-weight:600}
+.pbar{height:6px;background:#2A3038;border-radius:99px;overflow:hidden;display:flex}
+.pbar i{display:block;height:100%;transition:width .25s}
+.pbar .p-yes{background:var(--amber)}
+.pbar .p-no{background:var(--fail)}
+.pbar .p-na{background:#4A525C}
+
+main{max-width:680px;margin:0 auto;padding:16px 14px 90px}
+
+/* ---------- home ---------- */
+.home-hero{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px 18px;margin-bottom:18px;
+}
+.home-hero h2{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:26px;
+  text-transform:uppercase;letter-spacing:.03em;line-height:1.1;
+}
+.home-hero p{color:var(--slate);font-size:13.5px;margin-top:6px}
+.big-btn{
+  margin-top:16px;width:100%;
+  background:var(--ink);color:var(--amber);
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;
+  letter-spacing:.06em;text-transform:uppercase;
+  padding:15px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+}
+.big-btn:active{transform:scale(.99)}
+.list-label{
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:15px;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--slate);
+  margin:6px 2px 10px;
+}
+.insp-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px;margin-bottom:10px;
+  display:flex;align-items:center;gap:12px;
+  width:100%;text-align:left;
+}
+.insp-card:active{background:#FBFAF6}
+.insp-badge{
+  min-width:52px;height:52px;border-radius:10px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  background:var(--ink);color:var(--amber);
+}
+.insp-badge .d{font-size:20px;line-height:1}
+.insp-badge .m{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:#B7BCC4}
+.insp-info{flex:1;min-width:0}
+.insp-info .t{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.insp-info .s{font-size:12px;color:var(--slate);margin-top:2px}
+.insp-stat{text-align:right;font-size:11.5px;color:var(--slate)}
+.insp-stat b{display:block;font-size:14px;color:var(--ink)}
+.insp-stat.fail b{color:var(--fail)}
+.empty{
+  text-align:center;color:var(--slate);font-size:13.5px;
+  padding:26px 10px;border:1.5px dashed var(--line);border-radius:var(--radius);
+}
+
+/* ---------- form meta ---------- */
+.meta-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:16px;margin-bottom:16px;
+}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:5px}
+.field.full{grid-column:1/-1}
+.field label{
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:13px;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--slate);
+}
+.field input{
+  border:1.5px solid var(--line);border-radius:8px;
+  padding:10px 12px;background:#FCFBF8;
+}
+.field input:focus{outline:2px solid var(--amber);outline-offset:0;border-color:var(--amber)}
+
+/* ---------- sections & items ---------- */
+.section{margin-bottom:14px}
+.sec-head{
+  width:100%;display:flex;align-items:center;gap:10px;
+  background:var(--ink);color:#fff;
+  border-radius:10px;padding:12px 14px;text-align:left;
+}
+.sec-head .tag{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:13px;
+  background:var(--amber);color:var(--ink);
+  padding:2px 8px;border-radius:5px;letter-spacing:.05em;
+}
+.sec-head .name{
+  flex:1;font-family:'Barlow Condensed',sans-serif;font-weight:600;
+  font-size:16.5px;letter-spacing:.05em;text-transform:uppercase;
+}
+.sec-head .count{font-size:11.5px;color:#B7BCC4}
+.sec-head .chev{transition:transform .2s;color:#B7BCC4;font-size:12px}
+.section.open .chev{transform:rotate(180deg)}
+.sec-body{display:none;padding-top:8px}
+.section.open .sec-body{display:block}
+
+.item{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:13px 14px;margin-bottom:8px;
+}
+.item.done-yes{border-left:4px solid var(--pass)}
+.item.done-no{border-left:4px solid var(--fail);background:#FFFDFB}
+.item.done-na{border-left:4px solid var(--na)}
+.item-top{display:flex;gap:10px;align-items:flex-start}
+.item-no{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;
+  color:var(--slate);min-width:24px;padding-top:1px;
+}
+.item-text{flex:1;font-size:14.5px;font-weight:500;line-height:1.4}
+.seg{display:flex;gap:6px;margin-top:11px}
+.seg button{
+  flex:1;padding:11px 4px;border-radius:9px;
+  border:1.5px solid var(--line);background:#FCFBF8;
+  font-weight:600;font-size:13.5px;color:var(--slate);
+  min-height:44px;
+}
+.seg button.on-yes{background:var(--pass-bg);border-color:var(--pass);color:var(--pass)}
+.seg button.on-no{background:var(--fail-bg);border-color:var(--fail);color:var(--fail)}
+.seg button.on-na{background:var(--na-bg);border-color:var(--na);color:var(--na)}
+.item-tools{display:flex;gap:8px;margin-top:9px}
+.tool-btn{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+  font-size:12.5px;font-weight:500;color:var(--slate);
+  border:1.5px dashed var(--line);border-radius:8px;padding:8px;
+  background:transparent;min-height:38px;
+}
+.tool-btn.has{border-style:solid;color:var(--ink);background:#FCFBF8}
+.remark-box{margin-top:9px}
+.remark-box textarea{
+  width:100%;border:1.5px solid var(--line);border-radius:8px;
+  padding:9px 11px;background:#FCFBF8;resize:vertical;min-height:56px;font-size:14px;
+}
+.remark-box textarea:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+.attach-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.attach-thumb{
+  position:relative;width:74px;height:74px;border-radius:8px;overflow:hidden;
+  border:1px solid var(--line);background:#EEE;
+}
+.attach-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.attach-thumb .file-ic{
+  width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:9.5px;color:var(--slate);padding:4px;text-align:center;word-break:break-all;gap:3px;
+}
+.attach-thumb .rm{
+  position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;
+  background:rgba(23,27,32,.75);color:#fff;font-size:11px;line-height:20px;text-align:center;
+}
+
+/* ---------- footer bar ---------- */
+.footbar{
+  position:fixed;bottom:0;left:0;right:0;z-index:60;
+  background:var(--ink);padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  display:none;gap:10px;
+}
+.footbar.show{display:flex}
+.footbar .fb{
+  flex:1;padding:13px;border-radius:10px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;
+  letter-spacing:.06em;text-transform:uppercase;
+}
+.fb-save{background:var(--amber);color:var(--ink)}
+.fb-report{background:transparent;color:#fff;border:1.5px solid #3A4048}
+.save-hint{
+  position:fixed;bottom:76px;left:50%;transform:translateX(-50%);
+  background:var(--ink);color:var(--amber);font-size:12.5px;font-weight:600;
+  padding:7px 16px;border-radius:99px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:70;
+  box-shadow:0 4px 14px rgba(0,0,0,.25);
+}
+.save-hint.show{opacity:1}
+
+/* ---------- report modal ---------- */
+.modal-bk{
+  position:fixed;inset:0;background:rgba(20,24,28,.55);z-index:80;
+  display:none;align-items:flex-end;justify-content:center;
+}
+.modal-bk.show{display:flex}
+.modal{
+  background:var(--card);width:100%;max-width:680px;
+  border-radius:16px 16px 0 0;max-height:85vh;overflow:auto;
+  padding:18px 16px calc(18px + env(safe-area-inset-bottom));
+}
+.modal h3{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:21px;
+  text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;
+}
+.modal .close-x{position:sticky;float:right;font-size:22px;color:var(--slate);padding:0 4px}
+.report-pre{
+  white-space:pre-wrap;font-size:12.5px;background:#FCFBF8;
+  border:1px solid var(--line);border-radius:8px;padding:12px;margin-top:10px;
+  font-family:ui-monospace,Menlo,monospace;line-height:1.5;
+}
+.modal-actions{display:flex;gap:8px;margin-top:12px}
+.modal-actions button{
+  flex:1;padding:12px;border-radius:9px;font-weight:600;font-size:14px;
+}
+.ma-primary{background:var(--ink);color:var(--amber)}
+.ma-ghost{border:1.5px solid var(--line);color:var(--ink)}
+.danger-link{
+  display:block;width:100%;text-align:center;color:var(--fail);
+  font-size:13px;font-weight:500;padding:12px;margin-top:4px;
+}
+.loading{
+  text-align:center;color:var(--slate);font-size:13.5px;padding:30px 0;
+}
+@media(min-width:520px){
+  .seg button{font-size:14px}
+}
+</style>
+</head>
+<body>
+
+<div class="stripe"></div>
+<header>
+  <div class="hd-row">
+    <div>
+      <div class="hd-title">Daily EHS <span>Checklist</span></div>
+      <div class="hd-sub" id="hdSub">Plan execution compliance</div>
+    </div>
+    <button class="hd-btn ghost" id="backBtn" style="display:none">&larr; Home</button>
+  </div>
+  <div class="progress-wrap" id="progressWrap">
+    <div class="progress-meta">
+      <span><b id="pDone">0</b>/46 answered</span>
+      <span id="pFails" style="color:#F0A8A0"></span>
+    </div>
+    <div class="pbar">
+      <i class="p-yes" id="barYes" style="width:0%"></i>
+      <i class="p-no" id="barNo" style="width:0%"></i>
+      <i class="p-na" id="barNa" style="width:0%"></i>
+    </div>
+  </div>
+</header>
+
+<main id="main"><div class="loading">Loading&hellip;</div></main>
+
+<div class="footbar" id="footbar">
+  <button class="fb fb-report" id="reportBtn">Report</button>
+  <button class="fb fb-save" id="saveBtn">Save inspection</button>
+</div>
+<div class="save-hint" id="saveHint">Saved</div>
+
+<div class="modal-bk" id="modalBk">
+  <div class="modal" id="modalBody"></div>
+</div>
+
+<input type="file" id="photoInput" accept="image/*" capture="environment" style="display:none">
+<input type="file" id="fileInput" style="display:none">
+
+<script>
+/* ============ LOCAL STORAGE ENGINE (standalone) ============ */
+/* Data is stored in the phone's own browser (IndexedDB).
+   Nothing is sent anywhere - it never leaves the device. */
+(function(){
+  let dbP=null;
+  function openDB(){
+    if(dbP) return dbP;
+    dbP=new Promise((res,rej)=>{
+      const rq=indexedDB.open("ehs-checklist-db",1);
+      rq.onupgradeneeded=()=>rq.result.createObjectStore("kv");
+      rq.onsuccess=()=>res(rq.result);
+      rq.onerror=()=>rej(rq.error);
+    });
+    return dbP;
+  }
+  async function op(mode,fn){
+    const db=await openDB();
+    return new Promise((res,rej)=>{
+      const rq=fn(db.transaction("kv",mode).objectStore("kv"));
+      rq.onsuccess=()=>res(rq.result);
+      rq.onerror=()=>rej(rq.error);
+    });
+  }
+  window.storage={
+    async get(key){
+      const v=await op("readonly",st=>st.get(key));
+      if(v===undefined) throw new Error("key not found: "+key);
+      return {key,value:v};
+    },
+    async set(key,value){ await op("readwrite",st=>st.put(value,key)); return {key,value}; },
+    async delete(key){ await op("readwrite",st=>st.delete(key)); return {key,deleted:true}; },
+    async list(prefix){
+      const keys=await op("readonly",st=>st.getAllKeys());
+      return {keys:(keys||[]).filter(k=>!prefix||String(k).startsWith(prefix))};
+    }
+  };
+  // Ask the browser to protect the data from auto-cleanup
+  if(navigator.storage && navigator.storage.persist){ navigator.storage.persist().catch(()=>{}); }
+})();
+
+/* ================= DATA ================= */
+const SECTIONS = [
+  {name:"Briefing & Planning", items:[
+    [1,"Toolbox Talk conducted before work starts"],
+    [2,"Daily Activity Briefing (DAB) conducted"],
+    [3,"Daily manpower deployment reviewed"],
+    [4,"SIMOPS / interface activities communicated"],
+  ]},
+  {name:"Permits & Risk Assessment", items:[
+    [5,"Approved MSRA available at work location"],
+    [6,"PTW available and valid for activity"],
+    [7,"HRA activity controls implemented on site"],
+    [8,"Required permits displayed and understood"],
+  ]},
+  {name:"Emergency Preparedness", items:[
+    [9,"Emergency Response Plan available at work area"],
+    [10,"First Aid Box available and complete"],
+    [11,"Fire Extinguishers available and inspected"],
+    [12,"Emergency contact numbers displayed"],
+  ]},
+  {name:"High-Risk Work Controls", items:[
+    [13,"Excavation controls implemented"],
+    [14,"Lifting operation controls implemented"],
+    [15,"Working at Height controls implemented"],
+    [16,"Hot Work controls implemented"],
+    [17,"Electrical work controls implemented"],
+  ]},
+  {name:"Plant, Equipment & Competency", items:[
+    [18,"Plant and machinery inspected"],
+    [19,"Operators have valid competency certificates"],
+    [20,"Daily equipment inspection records available"],
+    [21,"Defective equipment tagged out"],
+    [22,"Workers have required competency cards/certificates"],
+    [23,"Authorized personnel performing specialized work"],
+    [24,"Adequate supervision ratio maintained"],
+  ]},
+  {name:"Logistics & Traffic", items:[
+    [25,"Approved logistics plan available"],
+    [26,"Traffic Management Plan implemented"],
+    [27,"Pedestrian and vehicle segregation maintained"],
+    [28,"Banksman/traffic marshal deployed where required"],
+  ]},
+  {name:"Environment & Housekeeping", items:[
+    [29,"Housekeeping satisfactory"],
+    [30,"Waste segregation implemented"],
+    [31,"Dust control measures effective"],
+    [32,"Spill prevention controls in place"],
+  ]},
+  {name:"Welfare Facilities", items:[
+    [33,"Welfare facilities clean and adequate"],
+    [34,"Drinking water available"],
+    [35,"Toilets maintained in hygienic condition"],
+  ]},
+  {name:"Access, Barricading & PPE", items:[
+    [36,"Access and egress routes maintained"],
+    [37,"Work areas barricaded where required"],
+    [38,"Unauthorized access prevented"],
+    [39,"Mandatory PPE fully complied with"],
+    [40,"Task-specific PPE available and used"],
+  ]},
+  {name:"Critical Compliance", items:[
+    [41,"DayOne Life Saving Rules complied with"],
+    [42,"No worker observed violating critical controls"],
+    [43,"No PTW = No Work enforced"],
+    [44,"Non-compliant work stopped immediately"],
+    [45,"Previous observations / Site Memo verified closed"],
+    [46,"Daily inspection completed and recorded"],
+  ]},
+];
+const TOTAL = 46;
+const ITEM_TEXT = {};
+SECTIONS.forEach(s=>s.items.forEach(([n,t])=>ITEM_TEXT[n]=t));
+
+/* ================= STATE ================= */
+let view = "home";           // home | form
+let current = null;          // active inspection object
+let attachments = {};        // itemNo -> [ {kind, name, data} ]
+let attachTarget = null;
+let saveTimer = null;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s||"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function newInspection(){
+  const d = new Date();
+  const iso = d.toISOString().slice(0,10);
+  return {
+    id: "insp_" + Date.now(),
+    project:"", location:"", inspector:"",
+    date: iso,
+    answers:{},   // itemNo -> "yes"|"no"|"na"
+    remarks:{},   // itemNo -> text
+    updated: Date.now()
+  };
+}
+
+/* ================= STORAGE ================= */
+async function loadIndex(){
+  try{
+    const r = await window.storage.get("insp-index");
+    return r ? JSON.parse(r.value) : [];
+  }catch(e){ return []; }
+}
+async function saveIndex(idx){
+  try{ await window.storage.set("insp-index", JSON.stringify(idx)); }catch(e){}
+}
+async function persistCurrent(silent){
+  if(!current) return;
+  current.updated = Date.now();
+  try{
+    await window.storage.set("inspection:"+current.id, JSON.stringify(current));
+    // update index summary
+    const idx = await loadIndex();
+    const stats = calcStats();
+    const entry = {
+      id: current.id, project: current.project, location: current.location,
+      inspector: current.inspector, date: current.date,
+      done: stats.done, fails: stats.no, updated: current.updated
+    };
+    const i = idx.findIndex(e=>e.id===current.id);
+    if(i>=0) idx[i]=entry; else idx.unshift(entry);
+    idx.sort((a,b)=>b.updated-a.updated);
+    await saveIndex(idx);
+    if(!silent) flashSaved();
+  }catch(e){
+    if(!silent) flashSaved("Save failed - try again");
+  }
+}
+async function loadInspection(id){
+  try{
+    const r = await window.storage.get("inspection:"+id);
+    return r ? JSON.parse(r.value) : null;
+  }catch(e){ return null; }
+}
+async function loadAttachments(id){
+  attachments = {};
+  try{
+    const list = await window.storage.list("attach:"+id+":");
+    for(const key of (list.keys||[])){
+      try{
+        const r = await window.storage.get(key);
+        const itemNo = key.split(":")[2];
+        attachments[itemNo] = JSON.parse(r.value);
+      }catch(e){}
+    }
+  }catch(e){}
+}
+async function persistAttach(itemNo){
+  if(!current) return;
+  const key = "attach:"+current.id+":"+itemNo;
+  try{
+    const arr = attachments[itemNo]||[];
+    if(arr.length===0){ try{ await window.storage.delete(key); }catch(e){} }
+    else await window.storage.set(key, JSON.stringify(arr));
+  }catch(e){
+    alert("Could not save attachment (it may be too large). Try a smaller file.");
+  }
+}
+async function deleteInspection(id){
+  try{ await window.storage.delete("inspection:"+id); }catch(e){}
+  try{
+    const list = await window.storage.list("attach:"+id+":");
+    for(const key of (list.keys||[])){ try{ await window.storage.delete(key); }catch(e){} }
+  }catch(e){}
+  const idx = await loadIndex();
+  await saveIndex(idx.filter(e=>e.id!==id));
+}
+
+/* ================= STATS ================= */
+function calcStats(){
+  let yes=0,no=0,na=0;
+  Object.values(current?current.answers:{}).forEach(v=>{
+    if(v==="yes")yes++; else if(v==="no")no++; else if(v==="na")na++;
+  });
+  return {yes,no,na,done:yes+no+na};
+}
+function updateProgress(){
+  if(view!=="form"){ $("progressWrap").classList.remove("show"); return; }
+  $("progressWrap").classList.add("show");
+  const s = calcStats();
+  $("pDone").textContent = s.done;
+  $("pFails").textContent = s.no>0 ? s.no+" non-compliant" : "";
+  $("barYes").style.width = (s.yes/TOTAL*100)+"%";
+  $("barNo").style.width  = (s.no /TOTAL*100)+"%";
+  $("barNa").style.width  = (s.na /TOTAL*100)+"%";
+}
+
+/* ================= HOME VIEW ================= */
+async function renderHome(){
+  view="home"; current=null; attachments={};
+  $("backBtn").style.display="none";
+  $("footbar").classList.remove("show");
+  $("hdSub").textContent="Plan execution compliance";
+  updateProgress();
+  const main=$("main");
+  main.innerHTML=`
+    <div class="home-hero">
+      <h2>Site inspection,<br>straight from your phone</h2>
+      <p>46 checkpoints &middot; tap to answer &middot; attach photos &amp; files as evidence. Everything saves to this device automatically.</p>
+      <button class="big-btn" id="newBtn">&#9998;&nbsp; Start today's inspection</button>
+    </div>
+    <div class="list-label">Saved inspections</div>
+    <div id="inspList"><div class="loading">Loading&hellip;</div></div>
+  `;
+  $("newBtn").onclick = async ()=>{
+    current = newInspection();
+    attachments = {};
+    await persistCurrent(true);
+    renderForm();
+  };
+  const idx = await loadIndex();
+  const list = $("inspList");
+  if(!idx.length){
+    list.innerHTML = `<div class="empty">No inspections yet. Start one above &mdash; it will appear here.</div>`;
+    return;
+  }
+  list.innerHTML = "";
+  idx.forEach(e=>{
+    const d = new Date(e.date+"T00:00:00");
+    const day = isNaN(d) ? "--" : d.getDate();
+    const mon = isNaN(d) ? "" : d.toLocaleString("en",{month:"short"});
+    const card = document.createElement("button");
+    card.className="insp-card";
+    card.innerHTML=`
+      <div class="insp-badge"><span class="d">${day}</span><span class="m">${mon}</span></div>
+      <div class="insp-info">
+        <div class="t">${esc(e.project)||"Untitled project"}</div>
+        <div class="s">${esc(e.location)||"No location"} ${e.inspector?"&middot; "+esc(e.inspector):""}</div>
+      </div>
+      <div class="insp-stat ${e.fails>0?"fail":""}">
+        <b>${e.fails>0 ? e.fails+" NC" : e.done+"/46"}</b>
+        ${e.fails>0?"issues":"answered"}
+      </div>`;
+    card.onclick = async ()=>{
+      main.innerHTML='<div class="loading">Opening&hellip;</div>';
+      const insp = await loadInspection(e.id);
+      if(!insp){ alert("Could not open this inspection."); renderHome(); return; }
+      current = insp;
+      await loadAttachments(e.id);
+      renderForm();
+    };
+    list.appendChild(card);
+  });
+}
+
+/* ================= FORM VIEW ================= */
+function renderForm(){
+  view="form";
+  $("backBtn").style.display="inline-block";
+  $("footbar").classList.add("show");
+  $("hdSub").textContent = current.date;
+  const main=$("main");
+
+  let html = `
+  <div class="meta-card">
+    <div class="meta-grid">
+      <div class="field full"><label>Project</label>
+        <input id="mProject" value="${esc(current.project)}" placeholder="Project name"></div>
+      <div class="field"><label>Location</label>
+        <input id="mLocation" value="${esc(current.location)}" placeholder="Work area"></div>
+      <div class="field"><label>Date</label>
+        <input id="mDate" type="date" value="${esc(current.date)}"></div>
+      <div class="field full"><label>Inspector</label>
+        <input id="mInspector" value="${esc(current.inspector)}" placeholder="Your name"></div>
+    </div>
+  </div>`;
+
+  SECTIONS.forEach((sec,si)=>{
+    html += `<div class="section ${si===0?"open":""}" id="sec${si}">
+      <button class="sec-head" data-sec="${si}">
+        <span class="tag">${sec.items[0][0]}&ndash;${sec.items[sec.items.length-1][0]}</span>
+        <span class="name">${sec.name}</span>
+        <span class="count" id="secCount${si}"></span>
+        <span class="chev">&#9660;</span>
+      </button>
+      <div class="sec-body">`;
+    sec.items.forEach(([no,text])=>{
+      html += `<div class="item" id="item${no}">
+        <div class="item-top">
+          <div class="item-no">${no}</div>
+          <div class="item-text">${text}</div>
+        </div>
+        <div class="seg">
+          <button data-ans="yes" data-item="${no}">YES</button>
+          <button data-ans="no" data-item="${no}">NO</button>
+          <button data-ans="na" data-item="${no}">N/A</button>
+        </div>
+        <div class="item-tools">
+          <button class="tool-btn" data-photo="${no}">&#128247; Photo</button>
+          <button class="tool-btn" data-file="${no}">&#128206; File</button>
+          <button class="tool-btn" data-remark="${no}">&#9998; Remark</button>
+        </div>
+        <div class="remark-box" id="remarkBox${no}" style="display:${current.remarks[no]?'block':'none'}">
+          <textarea data-remarkinput="${no}" placeholder="Remarks / corrective action&hellip;">${esc(current.remarks[no]||"")}</textarea>
+        </div>
+        <div class="attach-grid" id="attach${no}"></div>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+  main.innerHTML = html;
+
+  // meta bindings
+  [["mProject","project"],["mLocation","location"],["mDate","date"],["mInspector","inspector"]].forEach(([id,key])=>{
+    $(id).addEventListener("input", e=>{
+      current[key]=e.target.value;
+      if(key==="date") $("hdSub").textContent=e.target.value;
+      queueSave();
+    });
+  });
+
+  // section toggles
+  main.querySelectorAll(".sec-head").forEach(b=>{
+    b.onclick=()=>$("sec"+b.dataset.sec).classList.toggle("open");
+  });
+
+  // answers
+  main.querySelectorAll("[data-ans]").forEach(b=>{
+    b.onclick=()=>{
+      const no=b.dataset.item, ans=b.dataset.ans;
+      if(current.answers[no]===ans) delete current.answers[no];
+      else current.answers[no]=ans;
+      paintItem(no); updateProgress(); updateSecCounts(); queueSave();
+      if(current.answers[no]==="no" && !current.remarks[no]){
+        $("remarkBox"+no).style.display="block";
+      }
+    };
+  });
+
+  // tools
+  main.querySelectorAll("[data-photo]").forEach(b=>{
+    b.onclick=()=>{ attachTarget=b.dataset.photo; $("photoInput").value=""; $("photoInput").click(); };
+  });
+  main.querySelectorAll("[data-file]").forEach(b=>{
+    b.onclick=()=>{ attachTarget=b.dataset.file; $("fileInput").value=""; $("fileInput").click(); };
+  });
+  main.querySelectorAll("[data-remark]").forEach(b=>{
+    b.onclick=()=>{
+      const box=$("remarkBox"+b.dataset.remark);
+      box.style.display = box.style.display==="none" ? "block" : "none";
+      if(box.style.display==="block") box.querySelector("textarea").focus();
+    };
+  });
+  main.querySelectorAll("[data-remarkinput]").forEach(t=>{
+    t.addEventListener("input", e=>{
+      const no=t.dataset.remarkinput;
+      current.remarks[no]=e.target.value;
+      if(!e.target.value) delete current.remarks[no];
+      queueSave();
+    });
+  });
+
+  // paint existing state
+  Object.keys(ITEM_TEXT).forEach(no=>{ paintItem(no); renderAttach(no); });
+  updateProgress(); updateSecCounts();
+  window.scrollTo(0,0);
+}
+
+function paintItem(no){
+  const item=$("item"+no); if(!item) return;
+  const ans=current.answers[no];
+  item.className="item"+(ans?" done-"+ans:"");
+  item.querySelectorAll("[data-ans]").forEach(b=>{
+    b.className = (b.dataset.ans===ans) ? "on-"+ans : "";
+  });
+  const hasAtt=(attachments[no]||[]).length>0;
+  const pb=item.querySelector("[data-photo]"), fb=item.querySelector("[data-file]"), rb=item.querySelector("[data-remark]");
+  if(pb) pb.classList.toggle("has", hasAtt);
+  if(rb) rb.classList.toggle("has", !!current.remarks[no]);
+}
+function updateSecCounts(){
+  SECTIONS.forEach((sec,si)=>{
+    const done=sec.items.filter(([n])=>current.answers[n]).length;
+    const el=$("secCount"+si);
+    if(el) el.textContent=done+"/"+sec.items.length;
+  });
+}
+
+/* ================= ATTACHMENTS ================= */
+function renderAttach(no){
+  const grid=$("attach"+no); if(!grid) return;
+  const arr=attachments[no]||[];
+  grid.innerHTML="";
+  arr.forEach((a,i)=>{
+    const t=document.createElement("div");
+    t.className="attach-thumb";
+    if(a.kind==="image"){
+      t.innerHTML=`<img src="${a.data}" alt=""><button class="rm" aria-label="Remove">&times;</button>`;
+      t.querySelector("img").onclick=()=>previewImage(a.data);
+    }else{
+      t.innerHTML=`<div class="file-ic">&#128196;<span>${esc(a.name.length>22?a.name.slice(0,20)+"&hellip;":a.name)}</span></div><button class="rm" aria-label="Remove">&times;</button>`;
+      t.querySelector(".file-ic").onclick=()=>downloadFile(a);
+    }
+    t.querySelector(".rm").onclick=async(ev)=>{
+      ev.stopPropagation();
+      arr.splice(i,1);
+      if(arr.length===0) delete attachments[no];
+      renderAttach(no); paintItem(no);
+      await persistAttach(no);
+    };
+    grid.appendChild(t);
+  });
+  paintItem(no);
+}
+function previewImage(src){
+  showModal(`<button class="close-x" onclick="closeModal()">&times;</button>
+    <h3>Photo</h3>
+    <img src="${src}" style="width:100%;border-radius:10px;margin-top:8px">`);
+}
+function downloadFile(a){
+  const link=document.createElement("a");
+  link.href=a.data; link.download=a.name||"attachment";
+  document.body.appendChild(link); link.click(); link.remove();
+}
+function compressImage(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const img=new Image();
+      img.onload=()=>{
+        const MAX=1100;
+        let w=img.width,h=img.height;
+        if(Math.max(w,h)>MAX){ const r=MAX/Math.max(w,h); w=Math.round(w*r); h=Math.round(h*r); }
+        const c=document.createElement("canvas");
+        c.width=w;c.height=h;
+        c.getContext("2d").drawImage(img,0,0,w,h);
+        resolve(c.toDataURL("image/jpeg",0.62));
+      };
+      img.onerror=reject;
+      img.src=reader.result;
+    };
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
+  });
+}
+$("photoInput").addEventListener("change", async e=>{
+  const f=e.target.files[0]; if(!f||!attachTarget) return;
+  const no=attachTarget;
+  try{
+    const data=await compressImage(f);
+    (attachments[no]=attachments[no]||[]).push({kind:"image",name:f.name,data});
+    renderAttach(no);
+    await persistAttach(no);
+  }catch(err){ alert("Could not read that image."); }
+});
+$("fileInput").addEventListener("change", async e=>{
+  const f=e.target.files[0]; if(!f||!attachTarget) return;
+  const no=attachTarget;
+  if(f.type.startsWith("image/")){
+    const data=await compressImage(f);
+    (attachments[no]=attachments[no]||[]).push({kind:"image",name:f.name,data});
+    renderAttach(no); await persistAttach(no); return;
+  }
+  if(f.size>1.5*1024*1024){
+    alert("Files up to 1.5 MB can be attached. For bigger documents, attach a photo of the key page instead.");
+    return;
+  }
+  const reader=new FileReader();
+  reader.onload=async()=>{
+    (attachments[no]=attachments[no]||[]).push({kind:"file",name:f.name,data:reader.result});
+    renderAttach(no); await persistAttach(no);
+  };
+  reader.readAsDataURL(f);
+});
+
+/* ================= SAVE ================= */
+function queueSave(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>persistCurrent(true), 900);
+}
+function flashSaved(msg){
+  const h=$("saveHint");
+  h.textContent=msg||"Saved";
+  h.classList.add("show");
+  setTimeout(()=>h.classList.remove("show"),1400);
+}
+
+/* ================= REPORT ================= */
+function buildReport(){
+  const s=calcStats();
+  const line="------------------------------------";
+  let r="DAILY EHS PLAN EXECUTION COMPLIANCE CHECKLIST\n"+line+"\n";
+  r+="Project   : "+(current.project||"-")+"\n";
+  r+="Location  : "+(current.location||"-")+"\n";
+  r+="Date      : "+(current.date||"-")+"\n";
+  r+="Inspector : "+(current.inspector||"-")+"\n"+line+"\n";
+  r+="Answered  : "+s.done+"/46   YES: "+s.yes+"   NO: "+s.no+"   N/A: "+s.na+"\n"+line+"\n";
+  SECTIONS.forEach(sec=>{
+    r+="\n["+sec.name.toUpperCase()+"]\n";
+    sec.items.forEach(([no,text])=>{
+      const a=current.answers[no];
+      const mark=a==="yes"?"YES":a==="no"?"NO ":a==="na"?"N/A":"-- ";
+      r+=String(no).padStart(2," ")+". ["+mark+"] "+text+"\n";
+      if(current.remarks[no]) r+="       Remark: "+current.remarks[no]+"\n";
+      const att=(attachments[no]||[]).length;
+      if(att) r+="       Attachments: "+att+"\n";
+    });
+  });
+  const ncs=Object.keys(current.answers).filter(n=>current.answers[n]==="no");
+  r+="\n"+line+"\nNON-COMPLIANCES: "+(ncs.length? "\n"+ncs.map(n=>"  #"+n+" "+ITEM_TEXT[n]).join("\n") : "None recorded");
+  return r;
+}
+$("reportBtn").onclick=()=>{
+  const txt=buildReport();
+  showModal(`
+    <button class="close-x" onclick="closeModal()">&times;</button>
+    <h3>Inspection report</h3>
+    <div class="report-pre" id="reportTxt">${esc(txt)}</div>
+    <div class="modal-actions">
+      <button class="ma-ghost" id="copyRep">Copy text</button>
+      <button class="ma-primary" id="dlRep">Download .txt</button>
+    </div>
+    <button class="danger-link" id="delInsp">Delete this inspection</button>
+  `);
+  $("copyRep").onclick=async()=>{
+    try{ await navigator.clipboard.writeText(txt); $("copyRep").textContent="Copied"; }
+    catch(e){ $("copyRep").textContent="Copy failed"; }
+  };
+  $("dlRep").onclick=()=>{
+    const blob=new Blob([txt],{type:"text/plain"});
+    const a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);
+    a.download="EHS_Checklist_"+(current.date||"report")+".txt";
+    a.click();
+  };
+  $("delInsp").onclick=async()=>{
+    if(!confirm("Delete this inspection and all its attachments?")) return;
+    await deleteInspection(current.id);
+    closeModal(); renderHome();
+  };
+};
+
+/* ================= MODAL ================= */
+function showModal(html){
+  $("modalBody").innerHTML=html;
+  $("modalBk").classList.add("show");
+}
+function closeModal(){ $("modalBk").classList.remove("show"); }
+$("modalBk").addEventListener("click", e=>{ if(e.target.id==="modalBk") closeModal(); });
+
+/* ================= NAV ================= */
+$("backBtn").onclick=async()=>{ await persistCurrent(true); renderHome(); };
+$("saveBtn").onclick=()=>persistCurrent(false);
+
+renderHome();
+</script>
+</body>
+</html>
