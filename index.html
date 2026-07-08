@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>DayOne Kapar — Daily EHS Checklist</title>
+<title>DayOne Kapar — PMC HSE Compliance Monitoring</title>
 <meta name="theme-color" content="#171B20">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="EHS Kapar">
-<link rel="manifest" href='data:application/manifest+json,{"name":"DayOne Kapar EHS Checklist","short_name":"EHS Kapar","display":"standalone","background_color":"%23F7F6F2","theme_color":"%23171B20","start_url":"."}'>
+<meta name="apple-mobile-web-app-title" content="HSE Kapar">
+<link rel="manifest" href='data:application/manifest+json,{"name":"DayOne Kapar PMC HSE Monitoring","short_name":"HSE Kapar","display":"standalone","background_color":"%23F7F6F2","theme_color":"%23171B20","start_url":"."}'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -136,16 +136,26 @@ main{max-width:680px;margin:0 auto;padding:16px 14px 90px}
 }
 
 /* ---------- block detail ---------- */
-.big-btn{
-  width:100%;
-  background:var(--ink);color:var(--amber);
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:19px;
-  letter-spacing:.06em;text-transform:uppercase;
-  padding:15px;border-radius:10px;
-  display:flex;align-items:center;justify-content:center;gap:10px;
-  margin-bottom:18px;
+.new-insp-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px;margin-bottom:18px;
 }
-.big-btn:active{transform:scale(.99)}
+.new-insp-card .nl{
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;
+  letter-spacing:.09em;text-transform:uppercase;color:var(--slate);
+  margin-bottom:10px;
+}
+.type-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.type-btn{
+  background:var(--ink);color:var(--amber);
+  border-radius:10px;padding:13px 6px 11px;text-align:center;
+}
+.type-btn:active{transform:scale(.98)}
+.type-btn .tn{
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;
+  letter-spacing:.06em;text-transform:uppercase;display:block;
+}
+.type-btn .tc{font-size:10.5px;color:#B7BCC4;margin-top:2px;display:block}
 .insp-card{
   background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:14px 16px;margin-bottom:10px;
@@ -164,6 +174,12 @@ main{max-width:680px;margin:0 auto;padding:16px 14px 90px}
 .insp-info{flex:1;min-width:0}
 .insp-info .t{font-weight:600;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .insp-info .s{font-size:12px;color:var(--slate);margin-top:2px}
+.type-chip{
+  display:inline-block;font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:11px;letter-spacing:.07em;text-transform:uppercase;
+  background:var(--amber);color:var(--ink);
+  padding:1px 7px;border-radius:5px;margin-right:6px;vertical-align:1px;
+}
 .insp-stat{text-align:right;font-size:11.5px;color:var(--slate)}
 .insp-stat b{display:block;font-size:14px;color:var(--ink)}
 .insp-stat.fail b{color:var(--fail)}
@@ -174,11 +190,11 @@ main{max-width:680px;margin:0 auto;padding:16px 14px 90px}
   padding:16px;margin-bottom:16px;
 }
 .meta-fixed{
-  display:flex;align-items:center;gap:10px;
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
   padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line);
 }
 .meta-fixed .proj{
-  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:17px;
+  font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;
   text-transform:uppercase;letter-spacing:.03em;line-height:1.15;
 }
 .meta-fixed .blk{
@@ -186,6 +202,9 @@ main{max-width:680px;margin:0 auto;padding:16px 14px 90px}
   font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:14px;
   letter-spacing:.05em;text-transform:uppercase;
   padding:5px 12px;border-radius:7px;white-space:nowrap;
+}
+.meta-doc{
+  width:100%;font-size:12px;color:var(--slate);
 }
 .meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .field{display:flex;flex-direction:column;gap:5px}
@@ -273,6 +292,21 @@ main{max-width:680px;margin:0 auto;padding:16px 14px 90px}
   position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;
   background:rgba(23,27,32,.75);color:#fff;font-size:11px;line-height:20px;text-align:center;
 }
+.score-card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px;margin-bottom:14px;
+  display:flex;align-items:center;gap:12px;
+}
+.score-card .sl{
+  font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:14px;
+  letter-spacing:.07em;text-transform:uppercase;color:var(--slate);flex:1;
+}
+.score-card input{
+  width:86px;border:1.5px solid var(--line);border-radius:8px;
+  padding:10px;background:#FCFBF8;text-align:center;font-weight:700;font-size:17px;
+}
+.score-card input:focus{outline:2px solid var(--amber);border-color:var(--amber)}
+.score-card .of{color:var(--slate);font-size:13px}
 
 /* ---------- footer bar ---------- */
 .footbar{
@@ -286,7 +320,6 @@ main{max-width:680px;margin:0 auto;padding:16px 14px 90px}
   font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;
   letter-spacing:.06em;text-transform:uppercase;
 }
-.fb-save{background:var(--amber);color:var(--ink)}
 .fb-report{background:var(--amber);color:var(--ink)}
 .fb-status{
   flex:1;display:flex;align-items:center;gap:8px;
@@ -368,6 +401,7 @@ main{max-width:680px;margin:0 auto;padding:16px 14px 90px}
 }
 .pr-sum div b{display:block;font-size:15px}
 .pr-sum .bad b{color:#C0392B}
+.pr-sum .score b{color:#171B20}
 .pr-table{width:100%;border-collapse:collapse;margin-bottom:6px}
 .pr-table th,.pr-table td{border:1px solid #999;padding:4px 6px;vertical-align:top;text-align:left}
 .pr-table th{background:#EEE;font-size:9.5px;text-transform:uppercase;letter-spacing:.05em}
@@ -389,6 +423,7 @@ main{max-width:680px;margin:0 auto;padding:16px 14px 90px}
 .ev-title{font-weight:600;font-size:10.5px;margin-bottom:5px}
 .ev-title .st-no{color:#C0392B}
 .ev-title .st-yes{color:#1F7A4D}
+.ev-title .st-na{color:#5B6470}
 .ev-grid{display:flex;flex-wrap:wrap;gap:6px}
 .ev-grid img{width:46%;max-height:70mm;object-fit:contain;border:1px solid #999;background:#FAFAFA}
 .ev-files{font-size:10px;color:#333;margin-top:4px}
@@ -404,14 +439,14 @@ main{max-width:680px;margin:0 auto;padding:16px 14px 90px}
   <div class="hd-row">
     <div>
       <div class="hd-eyebrow">DayOne Data Centre &middot; Kapar</div>
-      <div class="hd-title" id="hdTitle">Daily EHS Checklist</div>
-      <div class="hd-sub" id="hdSub">Plan execution compliance</div>
+      <div class="hd-title" id="hdTitle">PMC HSE Monitoring</div>
+      <div class="hd-sub" id="hdSub">Contractor compliance verification</div>
     </div>
     <button class="hd-btn ghost" id="backBtn" style="display:none">&larr; Back</button>
   </div>
   <div class="progress-wrap" id="progressWrap">
     <div class="progress-meta">
-      <span><b id="pDone">0</b>/46 answered</span>
+      <span><b id="pDone">0</b>/<span id="pTotal">0</span> answered</span>
       <span id="pFails" style="color:#F0A8A0"></span>
     </div>
     <div class="pbar">
@@ -480,97 +515,143 @@ main{max-width:680px;margin:0 auto;padding:16px 14px 90px}
 
 /* ================= DATA ================= */
 const PROJECT_NAME = "DayOne Data Centre Kapar";
-const SECTIONS = [
-  {name:"Briefing & Planning", items:[
-    [1,"Toolbox Talk conducted before work starts"],
-    [2,"Daily Activity Briefing (DAB) conducted"],
-    [3,"Daily manpower deployment reviewed"],
-    [4,"SIMOPS / interface activities communicated"],
-  ]},
-  {name:"Permits & Risk Assessment", items:[
-    [5,"Approved MSRA available at work location"],
-    [6,"PTW available and valid for activity"],
-    [7,"HRA activity controls implemented on site"],
-    [8,"Required permits displayed and understood"],
-  ]},
-  {name:"Emergency Preparedness", items:[
-    [9,"Emergency Response Plan available at work area"],
-    [10,"First Aid Box available and complete"],
-    [11,"Fire Extinguishers available and inspected"],
-    [12,"Emergency contact numbers displayed"],
-  ]},
-  {name:"High-Risk Work Controls", items:[
-    [13,"Excavation controls implemented"],
-    [14,"Lifting operation controls implemented"],
-    [15,"Working at Height controls implemented"],
-    [16,"Hot Work controls implemented"],
-    [17,"Electrical work controls implemented"],
-  ]},
-  {name:"Plant, Equipment & Competency", items:[
-    [18,"Plant and machinery inspected"],
-    [19,"Operators have valid competency certificates"],
-    [20,"Daily equipment inspection records available"],
-    [21,"Defective equipment tagged out"],
-    [22,"Workers have required competency cards/certificates"],
-    [23,"Authorized personnel performing specialized work"],
-    [24,"Adequate supervision ratio maintained"],
-  ]},
-  {name:"Logistics & Traffic", items:[
-    [25,"Approved logistics plan available"],
-    [26,"Traffic Management Plan implemented"],
-    [27,"Pedestrian and vehicle segregation maintained"],
-    [28,"Banksman/traffic marshal deployed where required"],
-  ]},
-  {name:"Environment & Housekeeping", items:[
-    [29,"Housekeeping satisfactory"],
-    [30,"Waste segregation implemented"],
-    [31,"Dust control measures effective"],
-    [32,"Spill prevention controls in place"],
-  ]},
-  {name:"Welfare Facilities", items:[
-    [33,"Welfare facilities clean and adequate"],
-    [34,"Drinking water available"],
-    [35,"Toilets maintained in hygienic condition"],
-  ]},
-  {name:"Access, Barricading & PPE", items:[
-    [36,"Access and egress routes maintained"],
-    [37,"Work areas barricaded where required"],
-    [38,"Unauthorized access prevented"],
-    [39,"Mandatory PPE fully complied with"],
-    [40,"Task-specific PPE available and used"],
-  ]},
-  {name:"Critical Compliance", items:[
-    [41,"DayOne Life Saving Rules complied with"],
-    [42,"No worker observed violating critical controls"],
-    [43,"No PTW = No Work enforced"],
-    [44,"Non-compliant work stopped immediately"],
-    [45,"Previous observations / Site Memo verified closed"],
-    [46,"Daily inspection completed and recorded"],
-  ]},
-];
-const TOTAL = 46;
-const ITEM_TEXT = {};
-SECTIONS.forEach(s=>s.items.forEach(([n,t])=>ITEM_TEXT[n]=t));
+const CHECKLISTS = {
+  daily:{
+    label:"Daily",
+    docTitle:"Daily PMC HSE Compliance Monitoring Checklist",
+    sections:[
+      {name:"Work Commencement & Planning", items:[
+        [1,"Contractor conducted Toolbox Meeting before work commenced"],
+        [2,"High-risk activities identified during coordination meeting"],
+        [3,"Daily work aligns with approved construction programme"],
+        [4,"Required Permit to Work issued before work started"],
+      ]},
+      {name:"High-Risk Activity Compliance", items:[
+        [5,"Working at Height complies with approved Method Statement"],
+        [6,"Lifting activities follow approved Lifting Plan"],
+        [7,"Excavation complies with approved procedure"],
+        [8,"Temporary electrical installations comply with project requirements"],
+      ]},
+      {name:"Supervision & Competency", items:[
+        [9,"Contractor SHO present on site"],
+        [10,"Required competent personnel available"],
+        [11,"Contractor actively supervising work activities"],
+        [12,"Unsafe acts/conditions corrected promptly"],
+      ]},
+      {name:"Documentation at Work Location", items:[
+        [13,"Method Statement available at work location"],
+        [14,"HIRARC available and relevant"],
+        [15,"Inspection records updated"],
+      ]},
+      {name:"Site Conditions", items:[
+        [16,"Safety signage adequate"],
+        [17,"Emergency access maintained"],
+        [18,"Worker welfare facilities maintained"],
+        [19,"Environmental controls implemented"],
+      ]},
+      {name:"Follow-up & Observations", items:[
+        [20,"Previous NCRs/Safety Observations verified"],
+        [21,"Outstanding corrective actions progressing"],
+        [22,"New observations recorded"],
+      ]},
+    ]
+  },
+  weekly:{
+    label:"Weekly",
+    docTitle:"Weekly PMC HSE Compliance Audit Checklist",
+    sections:[
+      {name:"Contractor HSE Programme", items:[
+        [1,"Weekly HSE inspection conducted by contractor"],
+        [2,"Weekly HSE meeting conducted"],
+        [3,"Weekly HSE statistics submitted"],
+        [4,"Corrective actions closed within due date"],
+        [5,"Safety KPIs reviewed"],
+      ]},
+      {name:"Certifications & Statutory", items:[
+        [6,"Competency certificates remain valid"],
+        [7,"PMA validity verified"],
+        [8,"Third-party certificates current"],
+        [9,"Machinery registrations valid"],
+        [10,"Required statutory notices displayed"],
+      ]},
+      {name:"High-Risk & Technical Reviews", items:[
+        [11,"High-risk activities audited (WAH/Lifting/Excavation)"],
+        [12,"Temporary works reviewed"],
+        [13,"Traffic management reviewed"],
+        [14,"Method Statements and HIRARC reviewed"],
+        [15,"PTW records complete"],
+      ]},
+      {name:"Records & Site Standards", items:[
+        [16,"Incident records updated"],
+        [17,"Housekeeping and welfare acceptable"],
+        [18,"Environmental compliance verified"],
+        [19,"Emergency readiness verified"],
+      ]},
+      {name:"Reporting", items:[
+        [20,"PMC weekly report issued"],
+      ]},
+    ]
+  },
+  monthly:{
+    label:"Monthly",
+    docTitle:"Monthly PMC HSE Management Review Checklist",
+    sections:[
+      {name:"Performance Review", items:[
+        [1,"Review HSE performance statistics and trends"],
+        [2,"Review NCR and Safety Observation closure rate"],
+        [3,"Review contractor HSE leadership performance"],
+      ]},
+      {name:"Plans & Documentation Audit", items:[
+        [4,"Audit HSE Plan and Emergency Response Plan"],
+        [5,"Review HIRARC and Method Statement revisions"],
+      ]},
+      {name:"Competency & Certification", items:[
+        [6,"Verify competency records"],
+        [7,"Verify machinery certification and PMA"],
+        [8,"Review training and toolbox records"],
+      ]},
+      {name:"Statutory & Emergency", items:[
+        [9,"Verify OSHA, DOSH, CIDB and client compliance"],
+        [10,"Review emergency drill records"],
+      ]},
+      {name:"Performance & Close-out", items:[
+        [11,"Review environmental performance"],
+        [12,"Review subcontractor HSE performance"],
+        [13,"Verify close-out of previous audit findings"],
+        [14,"Conduct management review meeting"],
+        [15,"Assign overall monthly HSE compliance score (/100)"],
+      ]},
+    ]
+  }
+};
+const ITEM_TEXTS={};
+Object.keys(CHECKLISTS).forEach(t=>{
+  ITEM_TEXTS[t]={};
+  CHECKLISTS[t].sections.forEach(s=>s.items.forEach(([n,txt])=>ITEM_TEXTS[t][n]=txt));
+});
+function totalItems(t){ return Object.keys(ITEM_TEXTS[t]||{}).length; }
+function CL(){ return CHECKLISTS[(current&&current.type)||"daily"]; }
 
 /* ================= STATE ================= */
 let view = "blocks";         // blocks | block | form
-let blocks = [];             // [{id,name,created}]
+let blocks = [];
 let currentBlock = null;
-let current = null;          // active inspection
-let attachments = {};        // itemNo -> [{kind,name,data}]
+let current = null;
+let attachments = {};
 let attachTarget = null;
 let saveTimer = null;
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s||"").replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
-function newInspection(block){
+function newInspection(block, type){
   return {
     id: "insp_" + Date.now(),
+    type: type,
     blockId: block.id,
     blockName: block.name,
     project: PROJECT_NAME,
-    area:"", inspector:"",
+    area:"", inspector:"", score:"",
     date: new Date().toISOString().slice(0,10),
     answers:{}, remarks:{},
     updated: Date.now()
@@ -600,9 +681,9 @@ async function persistCurrent(silent){
     const idx = await loadIndex();
     const s = calcStats();
     const entry = {
-      id: current.id, blockId: current.blockId, blockName: current.blockName,
+      id: current.id, type: current.type, blockId: current.blockId, blockName: current.blockName,
       area: current.area, inspector: current.inspector, date: current.date,
-      done: s.done, fails: s.no, updated: current.updated
+      done: s.done, total: totalItems(current.type), fails: s.no, updated: current.updated
     };
     const i = idx.findIndex(e=>e.id===current.id);
     if(i>=0) idx[i]=entry; else idx.unshift(entry);
@@ -669,11 +750,13 @@ function updateProgress(){
   if(view!=="form"){ $("progressWrap").classList.remove("show"); return; }
   $("progressWrap").classList.add("show");
   const s = calcStats();
+  const T = totalItems(current.type);
   $("pDone").textContent = s.done;
+  $("pTotal").textContent = T;
   $("pFails").textContent = s.no>0 ? s.no+" non-compliant" : "";
-  $("barYes").style.width = (s.yes/TOTAL*100)+"%";
-  $("barNo").style.width  = (s.no /TOTAL*100)+"%";
-  $("barNa").style.width  = (s.na /TOTAL*100)+"%";
+  $("barYes").style.width = (s.yes/T*100)+"%";
+  $("barNo").style.width  = (s.no /T*100)+"%";
+  $("barNa").style.width  = (s.na /T*100)+"%";
 }
 
 /* ================= BLOCKS VIEW ================= */
@@ -681,14 +764,14 @@ async function renderBlocks(){
   view="blocks"; current=null; currentBlock=null; attachments={};
   $("backBtn").style.display="none";
   $("footbar").classList.remove("show");
-  $("hdTitle").textContent="Daily EHS Checklist";
-  $("hdSub").textContent="Plan execution compliance";
+  $("hdTitle").textContent="PMC HSE Monitoring";
+  $("hdSub").textContent="Contractor compliance verification";
   updateProgress();
   const main=$("main");
   main.innerHTML=`
     <div class="home-hero">
-      <h2>Inspect block by block</h2>
-      <p>Add each block of the Kapar site below. Open a block to run its daily EHS inspection &mdash; ticks, photos and remarks all save on this phone.</p>
+      <h2>Verify compliance,<br>block by block</h2>
+      <p>Add each block of the Kapar site below. Open a block to run a Daily, Weekly or Monthly PMC checklist &mdash; ticks, photos and remarks all save on this phone.</p>
     </div>
     <div class="list-label"><span>Site blocks</span>
       <button class="add-block-btn" id="addBlockBtn">+ Add block</button>
@@ -751,7 +834,6 @@ function openBlockModal(block){
     }else{
       const b=blocks.find(x=>x.id===block.id);
       if(b) b.name=name;
-      // update names on index entries
       const idx=await loadIndex();
       idx.forEach(e=>{ if(e.blockId===block.id) e.blockName=name; });
       await saveIndex(idx);
@@ -774,24 +856,33 @@ async function renderBlock(){
   $("backBtn").style.display="inline-block";
   $("footbar").classList.remove("show");
   $("hdTitle").textContent=currentBlock.name;
-  $("hdSub").textContent="Inspections in this block";
+  $("hdSub").textContent="PMC HSE checklists in this block";
   updateProgress();
   const main=$("main");
   main.innerHTML=`
-    <button class="big-btn" id="newBtn">&#9998;&nbsp; New inspection &mdash; ${esc(currentBlock.name)}</button>
+    <div class="new-insp-card">
+      <div class="nl">Start new checklist &mdash; ${esc(currentBlock.name)}</div>
+      <div class="type-grid">
+        <button class="type-btn" data-type="daily"><span class="tn">Daily</span><span class="tc">${totalItems("daily")} items</span></button>
+        <button class="type-btn" data-type="weekly"><span class="tn">Weekly</span><span class="tc">${totalItems("weekly")} items</span></button>
+        <button class="type-btn" data-type="monthly"><span class="tn">Monthly</span><span class="tc">${totalItems("monthly")} items</span></button>
+      </div>
+    </div>
     <div class="list-label"><span>Inspection history</span></div>
     <div id="inspList"><div class="loading">Loading&hellip;</div></div>
   `;
-  $("newBtn").onclick=async()=>{
-    current=newInspection(currentBlock);
-    attachments={};
-    await persistCurrent(true);
-    renderForm();
-  };
+  main.querySelectorAll(".type-btn").forEach(b=>{
+    b.onclick=async()=>{
+      current=newInspection(currentBlock, b.dataset.type);
+      attachments={};
+      await persistCurrent(true);
+      renderForm();
+    };
+  });
   const idx=(await loadIndex()).filter(e=>e.blockId===currentBlock.id);
   const list=$("inspList");
   if(!idx.length){
-    list.innerHTML=`<div class="empty">No inspections in ${esc(currentBlock.name)} yet.</div>`;
+    list.innerHTML=`<div class="empty">No checklists in ${esc(currentBlock.name)} yet. Pick Daily, Weekly or Monthly above.</div>`;
     return;
   }
   list.innerHTML="";
@@ -799,22 +890,25 @@ async function renderBlock(){
     const d=new Date(e.date+"T00:00:00");
     const day=isNaN(d)?"--":d.getDate();
     const mon=isNaN(d)?"":d.toLocaleString("en",{month:"short"});
+    const type=CHECKLISTS[e.type]?CHECKLISTS[e.type].label:"Daily";
+    const T=e.total||totalItems(e.type||"daily");
     const card=document.createElement("button");
     card.className="insp-card";
     card.innerHTML=`
       <div class="insp-badge"><span class="d">${day}</span><span class="m">${mon}</span></div>
       <div class="insp-info">
-        <div class="t">${esc(e.area)||esc(e.blockName)}</div>
+        <div class="t"><span class="type-chip">${type}</span>${esc(e.area)||esc(e.blockName)}</div>
         <div class="s">${e.inspector?esc(e.inspector):"No inspector recorded"}</div>
       </div>
       <div class="insp-stat ${e.fails>0?"fail":""}">
-        <b>${e.fails>0 ? e.fails+" NC" : e.done+"/46"}</b>
+        <b>${e.fails>0 ? e.fails+" NC" : e.done+"/"+T}</b>
         ${e.fails>0?"issues":"answered"}
       </div>`;
     card.onclick=async()=>{
       main.innerHTML='<div class="loading">Opening&hellip;</div>';
       const insp=await loadInspection(e.id);
-      if(!insp){ alert("Could not open this inspection."); renderBlock(); return; }
+      if(!insp){ alert("Could not open this checklist."); renderBlock(); return; }
+      if(!insp.type) insp.type="daily";
       current=insp;
       await loadAttachments(e.id);
       renderForm();
@@ -828,27 +922,29 @@ function renderForm(){
   view="form";
   $("backBtn").style.display="inline-block";
   $("footbar").classList.add("show");
-  $("hdTitle").textContent=current.blockName;
+  $("hdTitle").textContent=CL().label+" \u2014 "+current.blockName;
   $("hdSub").textContent=current.date;
   const main=$("main");
+  const texts=ITEM_TEXTS[current.type];
 
   let html = `
   <div class="meta-card">
     <div class="meta-fixed">
       <div class="proj">${esc(PROJECT_NAME)}</div>
       <div class="blk">${esc(current.blockName)}</div>
+      <div class="meta-doc">${esc(CL().docTitle)} &mdash; PMC verification of contractor compliance</div>
     </div>
     <div class="meta-grid">
       <div class="field"><label>Area / Level</label>
         <input id="mArea" value="${esc(current.area)}" placeholder="e.g. L2 East / Roof"></div>
       <div class="field"><label>Date</label>
         <input id="mDate" type="date" value="${esc(current.date)}"></div>
-      <div class="field full"><label>Inspector</label>
+      <div class="field full"><label>Inspector (PMC)</label>
         <input id="mInspector" value="${esc(current.inspector)}" placeholder="Your name"></div>
     </div>
   </div>`;
 
-  SECTIONS.forEach((sec,si)=>{
+  CL().sections.forEach((sec,si)=>{
     html += `<div class="section ${si===0?"open":""}" id="sec${si}">
       <button class="sec-head" data-sec="${si}">
         <span class="tag">${sec.items[0][0]}&ndash;${sec.items[sec.items.length-1][0]}</span>
@@ -881,6 +977,14 @@ function renderForm(){
     });
     html += `</div></div>`;
   });
+
+  if(current.type==="monthly"){
+    html += `<div class="score-card">
+      <div class="sl">Overall monthly HSE compliance score</div>
+      <input id="mScore" type="number" min="0" max="100" inputmode="numeric" value="${esc(current.score)}" placeholder="--">
+      <div class="of">/ 100</div>
+    </div>`;
+  }
   main.innerHTML = html;
 
   [["mArea","area"],["mDate","date"],["mInspector","inspector"]].forEach(([id,key])=>{
@@ -890,6 +994,14 @@ function renderForm(){
       queueSave();
     });
   });
+  if($("mScore")){
+    $("mScore").addEventListener("input", e=>{
+      let v=e.target.value;
+      if(v!=="" && (+v<0||+v>100)) v=Math.max(0,Math.min(100,+v)), e.target.value=v;
+      current.score=v;
+      queueSave();
+    });
+  }
 
   main.querySelectorAll(".sec-head").forEach(b=>{
     b.onclick=()=>$("sec"+b.dataset.sec).classList.toggle("open");
@@ -929,7 +1041,7 @@ function renderForm(){
     });
   });
 
-  Object.keys(ITEM_TEXT).forEach(no=>{ paintItem(no); renderAttach(no); });
+  Object.keys(texts).forEach(no=>{ paintItem(no); renderAttach(no); });
   updateProgress(); updateSecCounts();
   window.scrollTo(0,0);
 }
@@ -947,7 +1059,7 @@ function paintItem(no){
   if(rb) rb.classList.toggle("has", !!current.remarks[no]);
 }
 function updateSecCounts(){
-  SECTIONS.forEach((sec,si)=>{
+  CL().sections.forEach((sec,si)=>{
     const done=sec.items.filter(([n])=>current.answers[n]).length;
     const el=$("secCount"+si);
     if(el) el.textContent=done+"/"+sec.items.length;
@@ -1060,7 +1172,6 @@ async function flushSave(){
   clearTimeout(saveTimer);
   if(current){ await persistCurrent(true); setStatus(false); }
 }
-/* Save instantly if the app is closed, minimised, or the screen locks */
 document.addEventListener("visibilitychange", ()=>{ if(document.hidden) flushSave(); });
 window.addEventListener("pagehide", flushSave);
 function flashSaved(msg){
@@ -1070,18 +1181,22 @@ function flashSaved(msg){
   setTimeout(()=>h.classList.remove("show"),1400);
 }
 
-/* ================= REPORT ================= */
+/* ================= REPORT (text) ================= */
 function buildReport(){
   const s=calcStats();
+  const T=totalItems(current.type);
+  const texts=ITEM_TEXTS[current.type];
   const line="------------------------------------";
-  let r="DAILY EHS PLAN EXECUTION COMPLIANCE CHECKLIST\n"+line+"\n";
+  let r=CL().docTitle.toUpperCase()+"\n"+line+"\n";
   r+="Project   : "+PROJECT_NAME+"\n";
   r+="Block     : "+(current.blockName||"-")+"\n";
   r+="Area      : "+(current.area||"-")+"\n";
   r+="Date      : "+(current.date||"-")+"\n";
   r+="Inspector : "+(current.inspector||"-")+"\n"+line+"\n";
-  r+="Answered  : "+s.done+"/46   YES: "+s.yes+"   NO: "+s.no+"   N/A: "+s.na+"\n"+line+"\n";
-  SECTIONS.forEach(sec=>{
+  r+="Answered  : "+s.done+"/"+T+"   YES: "+s.yes+"   NO: "+s.no+"   N/A: "+s.na+"\n";
+  if(current.type==="monthly" && current.score!=="") r+="Monthly HSE compliance score: "+current.score+"/100\n";
+  r+=line+"\n";
+  CL().sections.forEach(sec=>{
     r+="\n["+sec.name.toUpperCase()+"]\n";
     sec.items.forEach(([no,text])=>{
       const a=current.answers[no];
@@ -1093,16 +1208,18 @@ function buildReport(){
     });
   });
   const ncs=Object.keys(current.answers).filter(n=>current.answers[n]==="no");
-  r+="\n"+line+"\nNON-COMPLIANCES: "+(ncs.length? "\n"+ncs.map(n=>"  #"+n+" "+ITEM_TEXT[n]).join("\n") : "None recorded");
+  r+="\n"+line+"\nNON-COMPLIANCES: "+(ncs.length? "\n"+ncs.map(n=>"  #"+n+" "+texts[n]).join("\n") : "None recorded");
   return r;
 }
 
 /* ---------- formal printable report ---------- */
 function buildPrintHTML(){
   const s=calcStats();
+  const T=totalItems(current.type);
+  const texts=ITEM_TEXTS[current.type];
   const ncs=Object.keys(current.answers).filter(n=>current.answers[n]==="no").sort((a,b)=>a-b);
   let rows="";
-  SECTIONS.forEach(sec=>{
+  CL().sections.forEach(sec=>{
     rows+=`<tr class="sec-row"><td colspan="6">${esc(sec.name)}</td></tr>`;
     sec.items.forEach(([no,text])=>{
       const a=current.answers[no];
@@ -1120,14 +1237,14 @@ function buildPrintHTML(){
   });
 
   let evidence="";
-  Object.keys(ITEM_TEXT).map(Number).sort((a,b)=>a-b).forEach(no=>{
+  Object.keys(texts).map(Number).sort((a,b)=>a-b).forEach(no=>{
     const arr=attachments[no]||[];
     if(!arr.length) return;
     const imgs=arr.filter(a=>a.kind==="image");
     const files=arr.filter(a=>a.kind!=="image");
     const st=current.answers[no];
     evidence+=`<div class="ev-item">
-      <div class="ev-title">Item ${no} &mdash; ${esc(ITEM_TEXT[no])}
+      <div class="ev-title">Item ${no} &mdash; ${esc(texts[no])}
         ${st?`<span class="st-${st}">[${st.toUpperCase()}]</span>`:""}
         ${current.remarks[no]?`<br><span style="font-weight:400">Remark: ${esc(current.remarks[no])}</span>`:""}
       </div>`;
@@ -1136,35 +1253,39 @@ function buildPrintHTML(){
     evidence+=`</div>`;
   });
 
+  const scoreBox = (current.type==="monthly" && current.score!=="")
+    ? `<div class="score"><b>${esc(current.score)}/100</b>HSE Score</div>` : "";
+
   return `
   <div class="pr-band">
-    <h1>Daily EHS Plan Execution Compliance Checklist</h1>
-    <div class="pr-proj">${esc(PROJECT_NAME)}</div>
+    <h1>${esc(CL().docTitle)}</h1>
+    <div class="pr-proj">${esc(PROJECT_NAME)} &mdash; PMC verification of contractor compliance</div>
   </div>
   <table class="pr-meta"><tr>
     <td><b>Block</b>${esc(current.blockName)||"-"}</td>
     <td><b>Area / Level</b>${esc(current.area)||"-"}</td>
     <td><b>Date</b>${esc(current.date)||"-"}</td>
-    <td><b>Inspector</b>${esc(current.inspector)||"-"}</td>
+    <td><b>Inspector (PMC)</b>${esc(current.inspector)||"-"}</td>
   </tr></table>
   <div class="pr-sum">
-    <div><b>${s.done}/46</b>Answered</div>
+    <div><b>${s.done}/${T}</b>Answered</div>
     <div><b>${s.yes}</b>Compliant</div>
     <div class="${s.no>0?"bad":""}"><b>${s.no}</b>Non-compliant</div>
     <div><b>${s.na}</b>N/A</div>
+    ${scoreBox}
   </div>
   <table class="pr-table">
-    <tr><th style="width:26px">No</th><th>Checklist Item</th><th style="width:34px">Yes</th><th style="width:34px">No</th><th style="width:34px">N/A</th><th style="width:26%">Remarks</th></tr>
+    <tr><th style="width:26px">No</th><th>Compliance Item</th><th style="width:34px">Yes</th><th style="width:34px">No</th><th style="width:34px">N/A</th><th style="width:26%">Remarks</th></tr>
     ${rows}
   </table>
   <div class="pr-h2">Non-Compliance Summary</div>
-  ${ncs.length ? "<ol style='margin-left:14px'>"+ncs.map(n=>`<li class="pr-nc"><b>Item ${n}:</b> ${esc(ITEM_TEXT[n])}${current.remarks[n]?" &mdash; "+esc(current.remarks[n]):""}</li>`).join("")+"</ol>" : "<p>No non-compliances recorded during this inspection.</p>"}
+  ${ncs.length ? "<ol style='margin-left:14px'>"+ncs.map(n=>`<li class="pr-nc"><b>Item ${n}:</b> ${esc(texts[n])}${current.remarks[n]?" &mdash; "+esc(current.remarks[n]):""}</li>`).join("")+"</ol>" : "<p>No non-compliances recorded during this inspection.</p>"}
   ${evidence ? `<div class="pr-h2">Photographic / Document Evidence</div>${evidence}` : ""}
   <div class="pr-sign">
-    <div>Inspected by: ${esc(current.inspector)||"&nbsp;"}<br><br>Signature &amp; date</div>
-    <div>Reviewed by:<br><br>Signature &amp; date</div>
+    <div>Inspected by (PMC): ${esc(current.inspector)||"&nbsp;"}<br><br>Signature &amp; date</div>
+    <div>Acknowledged by (Contractor):<br><br>Signature &amp; date</div>
   </div>
-  <div class="pr-foot">Generated ${new Date().toLocaleString()} &middot; ${esc(PROJECT_NAME)} &middot; Daily EHS Checklist app</div>`;
+  <div class="pr-foot">Generated ${new Date().toLocaleString()} &middot; ${esc(PROJECT_NAME)} &middot; PMC HSE Compliance Monitoring app</div>`;
 }
 function printReport(){
   $("printArea").innerHTML=buildPrintHTML();
@@ -1173,11 +1294,12 @@ function printReport(){
     window.print();
   },350);
 }
+
 $("reportBtn").onclick=()=>{
   const txt=buildReport();
   showModal(`
     <button class="close-x" onclick="closeModal()">&times;</button>
-    <h3>Inspection report</h3>
+    <h3>${esc(CL().label)} report</h3>
     <div class="report-pre">${esc(txt)}</div>
     <div class="modal-actions">
       <button class="ma-primary" id="printRep" style="flex:1.4">&#128424; Print / Save PDF</button>
@@ -1197,7 +1319,7 @@ $("reportBtn").onclick=()=>{
     const blob=new Blob([txt],{type:"text/plain"});
     const a=document.createElement("a");
     a.href=URL.createObjectURL(blob);
-    a.download="EHS_"+(current.blockName||"Block").replace(/\s+/g,"-")+"_"+(current.date||"report")+".txt";
+    a.download="HSE_"+CL().label+"_"+(current.blockName||"Block").replace(/\s+/g,"-")+"_"+(current.date||"report")+".txt";
     a.click();
   };
   $("delInsp").onclick=async()=>{
